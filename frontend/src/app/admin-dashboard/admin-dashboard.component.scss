@@ -1,0 +1,234 @@
+.admin-dashboard {
+  @apply space-y-6;
+}
+
+.page-header {
+  @apply flex items-center justify-between;
+  
+  .header-content {
+    .page-title {
+      @apply text-2xl font-bold text-gray-900 dark:text-white mb-2;
+    }
+    
+    .page-description {
+      @apply text-gray-600 dark:text-gray-400;
+    }
+  }
+  
+  .header-actions {
+    @apply flex items-center gap-3;
+  }
+}
+
+.kpi-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+}
+
+.charts-section {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-6;
+}
+
+.chart-card {
+  @apply bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 transition-all duration-180 hover:shadow-medium hover:-translate-y-1;
+  
+  .chart-header {
+    @apply flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700;
+    
+    .chart-title {
+      @apply text-lg font-semibold text-gray-900 dark:text-white m-0;
+    }
+    
+    .chart-actions {
+      @apply flex items-center gap-2;
+    }
+  }
+  
+  .chart-content {
+    @apply p-6;
+  }
+}
+
+.chart-placeholder {
+  @apply w-full h-48 flex items-center justify-center;
+}
+
+.chart-svg {
+  @apply w-full h-full;
+}
+
+.chart-line {
+  @apply stroke-primary-600 dark:stroke-primary-400;
+  stroke-dasharray: 0;
+  stroke-dashoffset: 0;
+  animation: drawLine 2s ease-out forwards;
+}
+
+.chart-area {
+  @apply opacity-50;
+}
+
+.pie-chart {
+  @apply space-y-3;
+}
+
+.pie-segment {
+  @apply flex items-center justify-between p-3 rounded-lg;
+  background-color: rgba(var(--color), 0.1);
+  border-left: 4px solid var(--color);
+  
+  .segment-label {
+    @apply font-medium text-gray-900 dark:text-white;
+  }
+  
+  .segment-value {
+    @apply font-semibold;
+    color: var(--color);
+  }
+}
+
+.activity-section {
+  @apply grid grid-cols-1 lg:grid-cols-3 gap-6;
+}
+
+.activity-card {
+  @apply bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 transition-all duration-180 lg:col-span-2;
+  
+  .activity-header {
+    @apply flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700;
+    
+    .activity-title {
+      @apply text-lg font-semibold text-gray-900 dark:text-white m-0;
+    }
+  }
+  
+  .activity-list {
+    @apply divide-y divide-gray-200 dark:divide-gray-700;
+  }
+}
+
+.activity-item {
+  @apply flex items-start gap-4 p-6 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-120;
+  
+  .activity-icon {
+    @apply flex items-center justify-center w-8 h-8 rounded-full flex-shrink-0;
+    
+    svg {
+      @apply w-4 h-4;
+    }
+  }
+  
+  .activity-content {
+    @apply flex-1 min-w-0;
+    
+    .activity-description {
+      @apply text-sm font-medium text-gray-900 dark:text-white mb-1;
+    }
+    
+    .activity-meta {
+      @apply flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400;
+      
+      .activity-user {
+        @apply font-medium;
+      }
+      
+      .activity-time {
+        @apply before:content-['•'] before:mr-2;
+      }
+    }
+  }
+}
+
+.quick-actions-card {
+  @apply bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 transition-all duration-180;
+  
+  .quick-actions-header {
+    @apply p-6 border-b border-gray-200 dark:border-gray-700;
+    
+    .quick-actions-title {
+      @apply text-lg font-semibold text-gray-900 dark:text-white m-0;
+    }
+  }
+  
+  .quick-actions-grid {
+    @apply p-6 grid grid-cols-2 gap-3;
+  }
+}
+
+.quick-action-btn {
+  @apply flex flex-col items-center gap-3 p-4 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-soft transition-all duration-120 focus:outline-none focus:ring-2 focus:ring-primary-500;
+  
+  .action-icon {
+    @apply flex items-center justify-center w-12 h-12 rounded-lg;
+    
+    svg {
+      @apply w-6 h-6;
+    }
+  }
+  
+  .action-label {
+    @apply text-sm font-medium text-gray-900 dark:text-white text-center;
+  }
+  
+  &:hover {
+    @apply transform -translate-y-1;
+  }
+  
+  &:active {
+    @apply transform scale-98;
+  }
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page-header {
+    @apply flex-col items-start gap-4;
+  }
+  
+  .kpi-grid {
+    @apply grid-cols-1;
+  }
+  
+  .charts-section {
+    @apply grid-cols-1;
+  }
+  
+  .activity-section {
+    @apply grid-cols-1;
+  }
+  
+  .quick-actions-grid {
+    @apply grid-cols-1;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .chart-line {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+  
+  .quick-action-btn {
+    transition: none;
+    
+    &:hover {
+      transform: none;
+    }
+    
+    &:active {
+      transform: none;
+    }
+  }
+}

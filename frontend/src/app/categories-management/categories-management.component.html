@@ -1,0 +1,153 @@
+<div class="categories-management">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">{{ isAdmin ? 'Categories Management' : 'Categories' }}</h1>
+      <p class="page-description">{{ isAdmin ? 'Organize your products into categories for better inventory management' : 'Browse and view product categories' }}</p>
+    </div>
+    <div class="header-actions">
+      <!-- Admin-only actions -->
+      <button class="btn btn-primary" *ngIf="isAdmin" (click)="openAddModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Add Category
+      </button>
+      
+      <!-- Regular user actions -->
+      <button class="btn btn-secondary" *ngIf="!isAdmin" (click)="exportAllCategories()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7,10 12,15 17,10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export All
+      </button>
+      
+      <!-- Admin export action -->
+      <button class="btn btn-secondary" *ngIf="isAdmin" (click)="exportAllCategories()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7,10 12,15 17,10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export All
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary Card -->
+  <div class="summary-card">
+    <div class="summary-content">
+      <div class="summary-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 7V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V7M3 7V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V7M3 7H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="summary-info">
+        <h3 class="summary-title">Total Categories</h3>
+        <p class="summary-value">{{ categories.length }}</p>
+        <p class="summary-description">Categories organizing your inventory</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Categories Table -->
+  <div class="table-section">
+    <app-data-table
+      [columns]="tableColumns"
+      [data]="filteredCategories"
+      [loading]="loading"
+      [pagination]="pagination"
+      [searchable]="true"
+      [searchPlaceholder]="'Search categories...'"
+      [actions]="tableActions"
+      [selectable]="true"
+      [emptyMessage]="'No categories found'"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+      (sortChange)="onSortChange($event)"
+      (searchChange)="onSearchChange($event)"
+      (rowSelect)="onRowSelect($event)"
+    ></app-data-table>
+  </div>
+
+  <!-- Add/Edit Category Modal -->
+  <app-modal
+    [isOpen]="showModal"
+    [title]="editingCategory ? (isAdmin ? 'Edit Category' : 'Category Details') : 'Add Category'"
+    [size]="'md'"
+    [buttons]="isAdmin ? modalButtons : closeOnlyButtons"
+    [loading]="modalLoading"
+    (close)="closeModal()"
+  >
+    <!-- Notice for regular users -->
+    <div class="user-notice" *ngIf="editingCategory && !isAdmin">
+      <div class="notice-content">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>You can view category details but cannot edit them. Contact an administrator for modifications.</span>
+      </div>
+    </div>
+    <form class="category-form" (ngSubmit)="saveCategory()">
+      <div class="form-group">
+        <label for="categoryName">Category Name *</label>
+        <input
+          type="text"
+          id="categoryName"
+          [(ngModel)]="categoryForm.name"
+          name="name"
+          class="input"
+          placeholder="Enter category name"
+          [readonly]="!isAdmin && !!editingCategory"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="categoryDescription">Description</label>
+        <textarea
+          id="categoryDescription"
+          [(ngModel)]="categoryForm.description"
+          name="description"
+          class="input"
+          placeholder="Enter category description (optional)"
+          rows="3"
+          [readonly]="!isAdmin && !!editingCategory"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="categoryParent">Parent Category</label>
+        <select
+          id="categoryParent"
+          [(ngModel)]="categoryForm.parentId"
+          name="parentId"
+          class="input"
+          [disabled]="!isAdmin && !!editingCategory"
+        >
+          <option value="">No parent category</option>
+          <option *ngFor="let category of categories" [value]="category.id">
+            {{ category.name }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Additional info for view mode -->
+      <div class="form-group" *ngIf="editingCategory">
+        <label for="categoryInfo">Category Information</label>
+        <div class="category-info">
+          <div class="info-item">
+            <span class="info-label">Total Products:</span>
+            <span class="info-value">{{ editingCategory.totalProducts || 0 }}</span>
+          </div>
+          <div class="info-item" *ngIf="editingCategory.createdAt">
+            <span class="info-label">Created:</span>
+            <span class="info-value">{{ editingCategory.createdAt }}</span>
+          </div>
+        </div>
+      </div>
+    </form>
+  </app-modal>
+</div>

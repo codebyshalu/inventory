@@ -1,0 +1,16 @@
+<div class="dashboard-layout" [class.sidebar-collapsed]="isSidebarCollapsed" [class.dark]="themeService.isDarkMode()">
+  <app-sidebar 
+    [isCollapsed]="isSidebarCollapsed"
+  ></app-sidebar>
+  
+  <div class="main-content" [class.sidebar-collapsed]="isSidebarCollapsed">
+    <app-topbar 
+      [isSidebarCollapsed]="isSidebarCollapsed"
+      (toggleSidebar)="toggleSidebar()"
+    ></app-topbar>
+    
+    <main class="content-area">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

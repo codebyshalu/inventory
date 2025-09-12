@@ -1,0 +1,66 @@
+<div 
+  class="modal-overlay"
+  [class.show]="isOpen"
+  (click)="onBackdropClick($event)"
+  *ngIf="isOpen"
+>
+  <div 
+    class="modal-content"
+    [class]="getSizeClass()"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="title ? 'modal-title' : null"
+  >
+    <!-- Modal Header -->
+    <div class="modal-header" *ngIf="title || closable">
+      <h2 
+        id="modal-title" 
+        class="modal-title"
+        *ngIf="title"
+      >
+        {{ title }}
+      </h2>
+      
+      <button 
+        class="modal-close"
+        (click)="closeModal()"
+        [disabled]="!closable || loading"
+        *ngIf="closable"
+        aria-label="Close modal"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <ng-content></ng-content>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer" *ngIf="buttons.length > 0">
+      <div class="button-group">
+        <button 
+          *ngFor="let button of buttons; trackBy: trackByButtonLabel"
+          class="modal-button"
+          [class]="getButtonClass(button)"
+          [disabled]="button.disabled || loading"
+          (click)="onButtonClick(button)"
+        >
+          <span *ngIf="loading && button.type === 'primary'">
+            <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Loading...
+          </span>
+          <span *ngIf="!loading || button.type !== 'primary'">
+            {{ button.label }}
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

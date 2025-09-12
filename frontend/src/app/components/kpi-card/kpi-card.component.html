@@ -1,0 +1,61 @@
+<div 
+  class="kpi-card"
+  [class]="getCardColor()"
+  [class.clickable]="clickable"
+  [class.loading]="loading"
+>
+  <!-- Loading State -->
+  <div class="skeleton-loader" *ngIf="loading">
+    <div class="skeleton-header">
+      <div class="skeleton-icon"></div>
+      <div class="skeleton-title"></div>
+    </div>
+    <div class="skeleton-value"></div>
+    <div class="skeleton-change"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="kpi-content" *ngIf="!loading">
+    <!-- Header -->
+    <div class="kpi-header">
+      <div class="kpi-icon" [class]="getIconColor()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 7V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V7M3 7V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V7M3 7H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="kpi-title">{{ data.title }}</div>
+    </div>
+
+    <!-- Value -->
+    <div class="kpi-value">
+      <span class="value-number">{{ data.value | number:'1.0-2' }}</span>
+    </div>
+
+    <!-- Change Indicator -->
+    <div class="kpi-change" *ngIf="data.change">
+      <div class="change-indicator" [class]="getChangeColor(data.change.type)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="change-value">{{ data.change.value | number:'1.0-1' }}%</span>
+      </div>
+      <span class="change-label">vs last period</span>
+    </div>
+
+    <!-- Trend Chart (Mini) -->
+    <div class="kpi-trend" *ngIf="data.trend">
+      <div class="trend-chart">
+        <svg width="100%" height="40" viewBox="0 0 200 40" class="trend-svg">
+          <polyline
+            [attr.points]="getTrendPoints(data.trend.data)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            class="trend-line"
+          />
+        </svg>
+      </div>
+      <span class="trend-period">{{ data.trend.period }}</span>
+    </div>
+  </div>
+</div>

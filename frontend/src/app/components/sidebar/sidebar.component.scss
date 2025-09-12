@@ -1,0 +1,239 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+.sidebar {
+  @apply h-full bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col z-40;
+  grid-area: sidebar;
+  width: 100%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &.collapsed {
+    // Width is controlled by the grid layout (64px)
+  }
+  
+  &.dark {
+    background-color: var(--color-gray-800);
+    border-color: var(--color-gray-700);
+  }
+}
+
+/* Toggle Button - Removed */
+
+/* Logo Section */
+.logo-section {
+  @apply pt-4 px-4 pb-4 border-b border-gray-200 dark:border-gray-700;
+  
+  .logo-container {
+    @apply flex items-center gap-3;
+    
+    .logo {
+      @apply h-8 w-8 flex-shrink-0;
+    }
+    
+    .logo-text {
+      @apply text-xl font-bold text-gray-900 dark:text-white transition-all duration-300 ease-in-out;
+      
+      &.hidden {
+        opacity: 0;
+        width: 0;
+        overflow: hidden;
+        margin-left: 0;
+      }
+    }
+  }
+}
+
+/* Navigation Menu */
+.nav-menu {
+  @apply flex-1 py-4;
+  
+  .nav-list {
+    @apply space-y-1 px-3;
+  }
+  
+  .nav-item {
+    @apply relative;
+  }
+  
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white transition-all duration-200 relative;
+    
+    &.collapsed {
+      @apply justify-center px-2;
+    }
+    
+    &.active {
+      @apply bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-300;
+      
+      &::before {
+        content: '';
+        @apply absolute left-0 top-0 bottom-0 w-1 bg-primary-500 rounded-r-full;
+      }
+    }
+    
+    .nav-icon {
+      @apply flex-shrink-0 transition-colors duration-200;
+    }
+    
+    .nav-text {
+      @apply font-medium transition-all duration-300 ease-in-out;
+      
+      &.hidden {
+        opacity: 0;
+        width: 0;
+        overflow: hidden;
+        margin-left: 0;
+      }
+    }
+    
+    &:hover {
+      .nav-icon {
+        @apply text-primary-600 dark:text-primary-400;
+      }
+    }
+    
+    &.active {
+      .nav-icon {
+        @apply text-primary-600 dark:text-primary-400;
+      }
+    }
+  }
+}
+
+/* User Section */
+.user-section {
+  @apply p-4 border-t border-gray-200 dark:border-gray-700 space-y-3;
+  
+  .user-info {
+    @apply flex items-center gap-3 transition-all duration-300 ease-in-out;
+    
+    &.collapsed {
+      @apply justify-center px-2;
+    }
+    
+    .user-avatar {
+      @apply w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900 flex items-center justify-center text-primary-600 dark:text-primary-400 flex-shrink-0;
+    }
+    
+    .user-details {
+      @apply flex-1 min-w-0 transition-all duration-300 ease-in-out;
+      
+      &.hidden {
+        opacity: 0;
+        width: 0;
+        overflow: hidden;
+      }
+      
+      .user-name {
+        @apply text-sm font-medium text-gray-900 dark:text-white truncate;
+      }
+      
+      .user-role {
+        @apply text-xs text-gray-500 dark:text-gray-400 capitalize;
+      }
+    }
+  }
+  
+  .logout-button {
+    @apply w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 transition-all duration-200;
+    
+    &.collapsed {
+      @apply justify-center px-2;
+    }
+    
+    .logout-text {
+      @apply font-medium transition-all duration-300 ease-in-out;
+      
+      &.hidden {
+        opacity: 0;
+        width: 0;
+        overflow: hidden;
+        margin-left: 0;
+      }
+    }
+    
+    &:hover {
+      .nav-icon {
+        @apply text-red-600 dark:text-red-400;
+      }
+    }
+  }
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute z-50 px-3 py-2 text-sm font-medium text-white bg-gray-900 dark:bg-gray-700 rounded-lg shadow-lg pointer-events-none;
+  transform: translateY(-50%);
+  
+  &::before {
+    content: '';
+    @apply absolute left-0 top-1/2 w-0 h-0 border-t-4 border-b-4 border-r-4 border-transparent border-r-gray-900 dark:border-r-gray-700;
+    transform: translateX(-100%) translateY(-50%);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar {
+    @apply fixed left-0 top-0 transform -translate-x-full;
+    width: 280px;
+    
+    &:not(.collapsed) {
+      @apply translate-x-0;
+    }
+  }
+}
+
+/* Animation Classes */
+.sidebar {
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-text, .logo-text, .user-details, .logout-text {
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover Effects */
+.nav-link:hover {
+  transform: translateX(2px);
+}
+
+.logout-button:hover {
+  transform: translateX(2px);
+}
+
+/* Focus States for Accessibility */
+.nav-link:focus,
+.logout-button:focus {
+  @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white dark:ring-offset-gray-800;
+}
+
+/* Smooth transitions for all interactive elements */
+.nav-link,
+.logout-button {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark mode specific adjustments */
+.dark {
+  .sidebar {
+    background-color: var(--color-gray-800);
+    border-color: var(--color-gray-700);
+  }
+  
+  .nav-link.active {
+    background-color: var(--color-primary-900);
+    color: var(--color-primary-300);
+  }
+  
+  .tooltip {
+    background-color: var(--color-gray-700);
+    
+    &::before {
+      border-right-color: var(--color-gray-700);
+    }
+  }
+}

@@ -1,0 +1,187 @@
+.kpi-card {
+  @apply relative p-6 rounded-xl border transition-all duration-180 hover:-translate-y-1 hover:shadow-medium;
+  @apply w-full h-full min-h-32; // Ensure consistent sizing
+  display: flex;
+  flex-direction: column;
+  
+  &.clickable {
+    @apply cursor-pointer hover:shadow-medium;
+    
+    &:active {
+      @apply scale-98;
+    }
+  }
+  
+  &.loading {
+    @apply overflow-hidden;
+  }
+}
+
+.skeleton-loader {
+  @apply space-y-4;
+}
+
+.skeleton-header {
+  @apply flex items-center gap-3;
+}
+
+.skeleton-icon {
+  @apply w-6 h-6 bg-gray-200 dark:bg-gray-700 rounded animate-pulse;
+}
+
+.skeleton-title {
+  @apply h-4 w-24 bg-gray-200 dark:bg-gray-700 rounded animate-pulse;
+}
+
+.skeleton-value {
+  @apply h-8 w-16 bg-gray-200 dark:bg-gray-700 rounded animate-pulse;
+}
+
+.skeleton-change {
+  @apply h-3 w-20 bg-gray-200 dark:bg-gray-700 rounded animate-pulse;
+}
+
+.kpi-content {
+  @apply space-y-4 flex-1 flex flex-col justify-between;
+}
+
+.kpi-header {
+  @apply flex items-center justify-between flex-shrink-0;
+}
+
+.kpi-icon {
+  @apply flex items-center justify-center w-10 h-10 rounded-lg;
+  
+  svg {
+    @apply w-6 h-6;
+  }
+}
+
+.kpi-title {
+  @apply text-sm font-medium text-gray-600 dark:text-gray-400;
+}
+
+.kpi-value {
+  @apply space-y-1 flex-grow flex items-center;
+}
+
+.value-number {
+  @apply text-3xl font-bold text-gray-900 dark:text-white;
+}
+
+.kpi-change {
+  @apply flex items-center gap-2 flex-shrink-0;
+}
+
+.change-indicator {
+  @apply flex items-center gap-1 text-sm font-medium;
+  
+  svg {
+    @apply w-4 h-4;
+  }
+}
+
+.change-value {
+  @apply font-semibold;
+}
+
+.change-label {
+  @apply text-xs text-gray-500 dark:text-gray-400;
+}
+
+.kpi-trend {
+  @apply space-y-2;
+}
+
+.trend-chart {
+  @apply h-10 w-full;
+}
+
+.trend-svg {
+  @apply w-full h-full;
+}
+
+.trend-line {
+  @apply text-primary-600 dark:text-primary-400;
+  stroke-dasharray: 0;
+  stroke-dashoffset: 0;
+  animation: drawLine 1s ease-out forwards;
+}
+
+.trend-period {
+  @apply text-xs text-gray-500 dark:text-gray-400;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Color variants */
+.kpi-card.border-primary-200 {
+  .kpi-icon {
+    @apply bg-primary-100 dark:bg-primary-900/30;
+  }
+}
+
+.kpi-card.border-secondary-200 {
+  .kpi-icon {
+    @apply bg-secondary-100 dark:bg-secondary-900/30;
+  }
+}
+
+.kpi-card.border-accent-200 {
+  .kpi-icon {
+    @apply bg-accent-100 dark:bg-accent-900/30;
+  }
+}
+
+.kpi-card.border-green-200 {
+  .kpi-icon {
+    @apply bg-green-100 dark:bg-green-900/30;
+  }
+}
+
+.kpi-card.border-yellow-200 {
+  .kpi-icon {
+    @apply bg-yellow-100 dark:bg-yellow-900/30;
+  }
+}
+
+.kpi-card.border-red-200 {
+  .kpi-icon {
+    @apply bg-red-100 dark:bg-red-900/30;
+  }
+}
+
+/* Hover effects */
+.kpi-card:hover {
+  .trend-line {
+    @apply stroke-primary-700 dark:stroke-primary-300;
+  }
+}
+
+/* Focus styles for accessibility */
+.kpi-card.clickable:focus-visible {
+  @apply ring-2 ring-primary-500 ring-offset-2 ring-offset-white dark:ring-offset-gray-800;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .kpi-card,
+  .trend-line {
+    transition: none;
+    animation: none;
+  }
+  
+  .trend-line {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+}

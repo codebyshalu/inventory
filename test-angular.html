@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Angular Test</title>
+    <script>
+        // Test if we can load the Angular app
+        function testAngular() {
+            console.log('Testing Angular app...');
+            
+            // Create a simple test
+            const testDiv = document.getElementById('test-results');
+            testDiv.innerHTML = '<h2>Testing Angular Application</h2>';
+            
+            // Test if we can access the Angular app
+            fetch('http://localhost:4200')
+                .then(response => response.text())
+                .then(html => {
+                    console.log('Angular app HTML received');
+                    testDiv.innerHTML += '<p>✅ Angular server is responding</p>';
+                    
+                    // Check if app-root is empty
+                    if (html.includes('<app-root></app-root>')) {
+                        testDiv.innerHTML += '<p>❌ Angular content is not rendering (app-root is empty)</p>';
+                        
+                        // Try to load the main.js file
+                        fetch('http://localhost:4200/main.js')
+                            .then(response => response.text())
+                            .then(js => {
+                                console.log('Main.js loaded, length:', js.length);
+                                testDiv.innerHTML += '<p>✅ Main.js loaded (' + js.length + ' bytes)</p>';
+                                
+                                // Check if there are any obvious errors
+                                if (js.includes('bootstrapModule')) {
+                                    testDiv.innerHTML += '<p>✅ Bootstrap code found in main.js</p>';
+                                } else {
+                                    testDiv.innerHTML += '<p>❌ Bootstrap code not found in main.js</p>';
+                                }
+                            })
+                            .catch(error => {
+                                testDiv.innerHTML += '<p>❌ Error loading main.js: ' + error.message + '</p>';
+                            });
+                    } else {
+                        testDiv.innerHTML += '<p>✅ Angular content is rendering</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    testDiv.innerHTML += '<p>❌ Error loading Angular app: ' + error.message + '</p>';
+                });
+        }
+        
+        window.onload = testAngular;
+    </script>
+</head>
+<body>
+    <h1>Angular Application Test</h1>
+    <div id="test-results">Loading...</div>
+    
+    <h2>Direct Links:</h2>
+    <p><a href="http://localhost:4200" target="_blank">Open Angular App</a></p>
+    <p><a href="http://localhost:3000/api/health" target="_blank">Test Backend API</a></p>
+</body>
+</html>

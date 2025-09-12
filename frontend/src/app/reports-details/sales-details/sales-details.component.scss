@@ -1,0 +1,174 @@
+.sales-details {
+  @apply space-y-6;
+}
+
+.page-header {
+  @apply flex items-center justify-between p-6 bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700;
+  
+  .header-content {
+    @apply flex items-center gap-4;
+    
+    .back-btn {
+      @apply flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 transition-colors duration-200;
+    }
+    
+    .page-title {
+      @apply text-2xl font-bold text-gray-900 dark:text-white;
+    }
+    
+    .page-description {
+      @apply text-gray-600 dark:text-gray-400;
+    }
+  }
+  
+  .header-actions {
+    .btn {
+      @apply flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+      
+      &.btn-primary {
+        @apply bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+      }
+    }
+  }
+}
+
+.loading-state {
+  @apply flex flex-col items-center justify-center py-12;
+  
+  .spinner {
+    @apply w-8 h-8 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin mb-4;
+  }
+  
+  p {
+    @apply text-gray-600 dark:text-gray-400;
+  }
+}
+
+.error-state {
+  @apply flex flex-col items-center justify-center py-12 text-center;
+  
+  .error-icon {
+    @apply text-red-500 mb-4;
+  }
+  
+  h3 {
+    @apply text-lg font-semibold text-gray-900 dark:text-white mb-2;
+  }
+  
+  p {
+    @apply text-gray-600 dark:text-gray-400 mb-4;
+  }
+}
+
+.summary-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  
+  .summary-card {
+    @apply flex items-center gap-4 p-6 bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700;
+    
+    .summary-icon {
+      @apply p-3 bg-primary-100 dark:bg-primary-900 rounded-lg text-primary-600 dark:text-primary-400;
+    }
+    
+    .summary-content {
+      h3 {
+        @apply text-sm font-medium text-gray-600 dark:text-gray-400 mb-1;
+      }
+      
+      .summary-value {
+        @apply text-2xl font-bold text-gray-900 dark:text-white;
+      }
+      
+      .summary-subtitle {
+        @apply text-sm text-gray-500 dark:text-gray-500;
+      }
+    }
+  }
+}
+
+.charts-section {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-6;
+  
+  .chart-card {
+    @apply bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 p-6;
+    
+    &.large {
+      @apply lg:col-span-2;
+    }
+    
+    .chart-header {
+      @apply mb-4;
+      
+      .chart-title {
+        @apply text-lg font-semibold text-gray-900 dark:text-white;
+      }
+    }
+    
+    .chart-content {
+      @apply w-full;
+    }
+  }
+}
+
+.tables-section {
+  @apply space-y-6;
+  
+  .table-card {
+    @apply bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 overflow-hidden;
+    
+    .table-header {
+      @apply px-6 py-4 border-b border-gray-200 dark:border-gray-700;
+      
+      h3 {
+        @apply text-lg font-semibold text-gray-900 dark:text-white;
+      }
+    }
+    
+    .table-container {
+      @apply overflow-x-auto;
+      
+      .data-table {
+        @apply w-full;
+        
+        thead {
+          @apply bg-gray-50 dark:bg-gray-700;
+          
+          th {
+            @apply px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider;
+          }
+        }
+        
+        tbody {
+          @apply divide-y divide-gray-200 dark:divide-gray-700;
+          
+          tr {
+            @apply hover:bg-gray-50 dark:hover:bg-gray-700;
+            
+            td {
+              @apply px-6 py-4 text-sm text-gray-900 dark:text-white;
+              
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    @apply flex-col items-start gap-4;
+    
+    .header-content {
+      @apply flex-col items-start gap-2;
+    }
+  }
+  
+  .summary-grid {
+    @apply grid-cols-1;
+  }
+  
+  .charts-section {
+    @apply grid-cols-1;
+  }
+}

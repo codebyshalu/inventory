@@ -1,0 +1,108 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background Circle -->
+  <circle cx="24" cy="24" r="24" fill="url(#gradient)" class="logo-bg"/>
+  
+  <!-- Main Box/Container -->
+  <rect x="12" y="16" width="24" height="16" rx="2" fill="currentColor" class="logo-main-box" opacity="0.9"/>
+  
+  <!-- Shelf/Divider Lines -->
+  <line x1="14" y1="20" x2="34" y2="20" stroke="currentColor" stroke-width="1.5" opacity="0.6" class="logo-shelf"/>
+  <line x1="14" y1="24" x2="34" y2="24" stroke="currentColor" stroke-width="1.5" opacity="0.6" class="logo-shelf"/>
+  <line x1="14" y1="28" x2="34" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.6" class="logo-shelf"/>
+  
+  <!-- Inventory Items (Boxes) -->
+  <rect x="15" y="17" width="4" height="2" rx="0.5" fill="currentColor" class="logo-item" opacity="0.7"/>
+  <rect x="20" y="17" width="4" height="2" rx="0.5" fill="currentColor" class="logo-item" opacity="0.7"/>
+  <rect x="25" y="17" width="4" height="2" rx="0.5" fill="currentColor" class="logo-item" opacity="0.7"/>
+  
+  <rect x="15" y="21" width="4" height="2" rx="0.5" fill="currentColor" class="logo-item" opacity="0.7"/>
+  <rect x="20" y="21" width="4" height="2" rx="0.5" fill="currentColor" class="logo-item" opacity="0.7"/>
+  <rect x="25" y="21" width="4" height="2" rx="0.5" fill="currentColor" class="logo-item" opacity="0.7"/>
+  
+  <rect x="15" y="25" width="4" height="2" rx="0.5" fill="currentColor" class="logo-item" opacity="0.7"/>
+  <rect x="20" y="25" width="4" height="2" rx="0.5" fill="currentColor" class="logo-item" opacity="0.7"/>
+  <rect x="25" y="25" width="4" height="2" rx="0.5" fill="currentColor" class="logo-item" opacity="0.7"/>
+  
+  <!-- Checkmark/Status Indicator -->
+  <path d="M30 10L32 12L36 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="logo-checkmark" opacity="0.8"/>
+  
+  <!-- Gradient Definitions -->
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1D4ED8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1E40AF;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Dark mode gradient -->
+    <linearGradient id="gradientDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#60A5FA;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#3B82F6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2563EB;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- CSS for theme switching -->
+  <style>
+    .logo-bg {
+      fill: url(#gradient);
+    }
+    
+    .logo-main-box {
+      fill: white;
+    }
+    
+    .logo-shelf,
+    .logo-item,
+    .logo-checkmark {
+      stroke: white;
+    }
+    
+    /* Dark mode styles */
+    @media (prefers-color-scheme: dark) {
+      .logo-bg {
+        fill: url(#gradientDark);
+      }
+      
+      .logo-main-box {
+        fill: #1F2937;
+      }
+      
+      .logo-shelf,
+      .logo-item,
+      .logo-checkmark {
+        stroke: #F3F4F6;
+      }
+    }
+    
+    /* Light mode override */
+    .light .logo-bg {
+      fill: url(#gradient);
+    }
+    
+    .light .logo-main-box {
+      fill: white;
+    }
+    
+    .light .logo-shelf,
+    .light .logo-item,
+    .light .logo-checkmark {
+      stroke: white;
+    }
+    
+    /* Dark mode override */
+    .dark .logo-bg {
+      fill: url(#gradientDark);
+    }
+    
+    .dark .logo-main-box {
+      fill: #1F2937;
+    }
+    
+    .dark .logo-shelf,
+    .dark .logo-item,
+    .dark .logo-checkmark {
+      stroke: #F3F4F6;
+    }
+  </style>
+</svg>

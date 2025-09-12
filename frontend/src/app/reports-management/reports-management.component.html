@@ -1,0 +1,440 @@
+<div class="reports-management">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">{{ isAdmin ? 'Reports & Analytics' : 'Reports' }}</h1>
+      <p class="page-description">{{ isAdmin ? 'Comprehensive reports and analytics for your inventory' : 'View reports and analytics for your inventory' }}</p>
+    </div>
+    <div class="header-actions" *ngIf="isAdmin">
+      <button 
+        class="btn btn-secondary" 
+        [class.exporting]="isExporting && exportingFormat === 'pdf'"
+        [disabled]="isExporting"
+        (click)="exportReport('pdf')"
+        title="Export as PDF"
+      >
+        <div class="btn-content">
+          <svg *ngIf="!isExporting || exportingFormat !== 'pdf'" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div *ngIf="isExporting && exportingFormat === 'pdf'" class="spinner"></div>
+          <span>{{ isExporting && exportingFormat === 'pdf' ? 'Exporting...' : 'Export PDF' }}</span>
+        </div>
+      </button>
+      <button 
+        class="btn btn-secondary" 
+        [class.exporting]="isExporting && exportingFormat === 'excel'"
+        [disabled]="isExporting"
+        (click)="exportReport('excel')"
+        title="Export as Excel"
+      >
+        <div class="btn-content">
+          <svg *ngIf="!isExporting || exportingFormat !== 'excel'" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div *ngIf="isExporting && exportingFormat === 'excel'" class="spinner"></div>
+          <span>{{ isExporting && exportingFormat === 'excel' ? 'Exporting...' : 'Export Excel' }}</span>
+        </div>
+      </button>
+      <button 
+        class="btn btn-secondary" 
+        [class.exporting]="isExporting && exportingFormat === 'csv'"
+        [disabled]="isExporting"
+        (click)="exportReport('csv')"
+        title="Export as CSV"
+      >
+        <div class="btn-content">
+          <svg *ngIf="!isExporting || exportingFormat !== 'csv'" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div *ngIf="isExporting && exportingFormat === 'csv'" class="spinner"></div>
+          <span>{{ isExporting && exportingFormat === 'csv' ? 'Exporting...' : 'Export CSV' }}</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- View Toggle -->
+  <div class="view-toggle" *ngIf="isAdmin">
+    <div class="toggle-container">
+      <button 
+        class="toggle-btn" 
+        [class.active]="currentView === 'chart'"
+        (click)="switchView('chart')"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 3v18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18.5 15.5l-5-5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Charts
+      </button>
+      <button 
+        class="toggle-btn" 
+        [class.active]="currentView === 'table'"
+        (click)="switchView('table')"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h4m-4 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Table
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters Row -->
+  <div class="filters-row">
+    <div class="filter-group">
+      <label for="dateFrom">From Date</label>
+      <input
+        type="date"
+        id="dateFrom"
+        [(ngModel)]="dateFrom"
+        class="input"
+        (change)="onFilterChange()"
+      >
+    </div>
+    <div class="filter-group">
+      <label for="dateTo">To Date</label>
+      <input
+        type="date"
+        id="dateTo"
+        [(ngModel)]="dateTo"
+        class="input"
+        (change)="onFilterChange()"
+      >
+    </div>
+    <div class="filter-group">
+      <label for="categoryFilter">Category</label>
+      <select
+        id="categoryFilter"
+        [(ngModel)]="selectedCategory"
+        class="input"
+        (change)="onFilterChange()"
+      >
+        <option value="">All Categories</option>
+        <option *ngFor="let category of categories" [value]="category">
+          {{ category }}
+        </option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="supplierFilter">Supplier</label>
+      <select
+        id="supplierFilter"
+        [(ngModel)]="selectedSupplier"
+        class="input"
+        (change)="onFilterChange()"
+      >
+        <option value="">All Suppliers</option>
+        <option *ngFor="let supplier of suppliers" [value]="supplier">
+          {{ supplier }}
+        </option>
+      </select>
+    </div>
+    <div class="filter-group search-group">
+      <label>&nbsp;</label>
+      <div class="search-actions">
+        <button 
+          class="search-btn" 
+          (click)="onSearch()"
+          [disabled]="isSearching"
+          title="Search Reports"
+        >
+          <div *ngIf="isSearching" class="spinner"></div>
+          <svg *ngIf="!isSearching" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+            <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span>{{ isSearching ? 'Searching...' : 'Search' }}</span>
+        </button>
+        <button 
+          class="clear-btn" 
+          (click)="onClearFilters()"
+          title="Clear All Filters"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Clear</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary KPI Cards -->
+  <div class="kpi-grid">
+    <app-kpi-card
+      [data]="{
+        title: 'Total Sales',
+        value: totalSales,
+        change: { value: 15.2, type: 'increase' },
+        color: 'success'
+      }"
+    ></app-kpi-card>
+    <app-kpi-card
+      [data]="{
+        title: 'Total Purchases',
+        value: totalPurchases,
+        change: { value: -8.5, type: 'decrease' },
+        color: 'warning'
+      }"
+    ></app-kpi-card>
+    <app-kpi-card
+      [data]="{
+        title: 'Top Product',
+        value: topProduct,
+        change: { value: 0, type: 'neutral' },
+        color: 'primary'
+      }"
+    ></app-kpi-card>
+    <app-kpi-card
+      [data]="{
+        title: 'Top Supplier',
+        value: topSupplier,
+        change: { value: 0, type: 'neutral' },
+        color: 'secondary'
+      }"
+    ></app-kpi-card>
+  </div>
+
+  <!-- Table View -->
+  <div class="table-view" *ngIf="currentView === 'table'">
+    <!-- Table Header -->
+    <div class="table-header">
+      <div class="table-title">
+        <h3>Transaction Data</h3>
+        <p class="table-subtitle">Detailed view of all transactions and inventory data</p>
+      </div>
+      <div class="table-actions">
+        <div class="search-box">
+          <input
+            type="text"
+            [(ngModel)]="tableSearchQuery"
+            (keyup.enter)="onTableSearch()"
+            placeholder="Search transactions..."
+            class="search-input"
+          >
+          <button class="search-btn" (click)="onTableSearch()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+              <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th *ngFor="let column of tableColumns" 
+                [class.sortable]="column.sortable"
+                (click)="column.sortable ? onTableSort(column.key) : null">
+              <div class="th-content">
+                <span>{{ column.label }}</span>
+                <svg *ngIf="column.sortable" 
+                     class="sort-icon" 
+                     [class.active]="sortColumn === column.key"
+                     [class.desc]="sortColumn === column.key && sortDirection === 'desc'"
+                     width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7 14l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </th>
+            <th class="actions-column">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of paginatedTableData; trackBy: trackByRowId">
+            <td>{{ row.date }}</td>
+            <td>
+              <span class="badge" [class]="getTypeBadgeClass(row.type)">
+                {{ row.type }}
+              </span>
+            </td>
+            <td>{{ row.category }}</td>
+            <td>{{ row.product }}</td>
+            <td>{{ row.quantity }}</td>
+            <td>${{ row.price.toFixed(2) }}</td>
+            <td class="font-semibold">${{ row.total.toFixed(2) }}</td>
+            <td>{{ row.user }}</td>
+            <td>
+              <span class="badge" [class]="getStatusBadgeClass(row.status)">
+                {{ row.status }}
+              </span>
+            </td>
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button 
+                  *ngFor="let action of tableActions"
+                  class="action-btn"
+                  [class]="'action-' + action.color"
+                  (click)="action.onClick(row)"
+                  [title]="action.label"
+                >
+                  <svg *ngIf="action.icon === 'view'" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <svg *ngIf="action.icon === 'download'" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7,10 12,15 17,10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table Pagination -->
+    <div class="table-pagination" *ngIf="tablePagination.totalPages > 1">
+      <div class="pagination-info">
+        Showing {{ (tablePagination.page - 1) * tablePagination.pageSize + 1 }} to 
+        {{ Math.min(tablePagination.page * tablePagination.pageSize, tablePagination.total) }} of 
+        {{ tablePagination.total }} entries
+      </div>
+      <div class="pagination-controls">
+        <button 
+          class="pagination-btn"
+          [disabled]="tablePagination.page === 1"
+          (click)="onTablePageChange(tablePagination.page - 1)"
+        >
+          Previous
+        </button>
+        <div class="page-numbers">
+          <button 
+            *ngFor="let page of getPageNumbers()"
+            class="page-btn"
+            [class.active]="page === tablePagination.page"
+            (click)="onTablePageChange(page)"
+          >
+            {{ page }}
+          </button>
+        </div>
+        <button 
+          class="pagination-btn"
+          [disabled]="tablePagination.page === tablePagination.totalPages"
+          (click)="onTablePageChange(tablePagination.page + 1)"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-section" *ngIf="currentView === 'chart'">
+    <!-- Sales Trend Chart -->
+    <div class="chart-card large">
+      <div class="chart-header">
+        <h3 class="chart-title">Sales by Date</h3>
+        <div class="chart-actions">
+          <button 
+            class="btn btn-secondary" 
+            [class.loading]="loadingDetails.sales"
+            [disabled]="loadingDetails.sales"
+            (click)="viewSalesDetails()"
+          >
+            <div *ngIf="loadingDetails.sales" class="spinner"></div>
+            <span>{{ loadingDetails.sales ? 'Loading...' : 'View Details' }}</span>
+          </button>
+        </div>
+      </div>
+      <div class="chart-content">
+        <app-chart
+          [data]="salesTrendData"
+          type="line"
+          height="300px"
+          width="100%"
+          [isLoading]="loading"
+        ></app-chart>
+      </div>
+    </div>
+
+    <!-- Purchases by Category Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">Purchases by Category</h3>
+        <div class="chart-actions">
+          <button 
+            class="btn btn-secondary" 
+            [class.loading]="loadingDetails.purchases"
+            [disabled]="loadingDetails.purchases"
+            (click)="viewPurchasesCategoryDetails()"
+          >
+            <div *ngIf="loadingDetails.purchases" class="spinner"></div>
+            <span>{{ loadingDetails.purchases ? 'Loading...' : 'View Details' }}</span>
+          </button>
+        </div>
+      </div>
+      <div class="chart-content">
+        <app-chart
+          [data]="purchasesByCategoryData"
+          type="bar"
+          height="300px"
+          width="100%"
+          [isLoading]="loading"
+        ></app-chart>
+      </div>
+    </div>
+
+    <!-- Inventory Distribution Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">Inventory Distribution</h3>
+        <div class="chart-actions">
+          <button 
+            class="btn btn-secondary" 
+            [class.loading]="loadingDetails.inventory"
+            [disabled]="loadingDetails.inventory"
+            (click)="viewInventoryDistributionDetails()"
+          >
+            <div *ngIf="loadingDetails.inventory" class="spinner"></div>
+            <span>{{ loadingDetails.inventory ? 'Loading...' : 'View Details' }}</span>
+          </button>
+        </div>
+      </div>
+      <div class="chart-content pie-chart">
+        <app-chart
+          [data]="inventoryDistributionData"
+          type="pie"
+          height="350px"
+          width="100%"
+          [isLoading]="loading"
+        ></app-chart>
+      </div>
+    </div>
+
+    <!-- Top 5 Products Chart -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">Top 5 Selling Products</h3>
+        <div class="chart-actions">
+          <button 
+            class="btn btn-secondary" 
+            [class.loading]="loadingDetails.topProducts"
+            [disabled]="loadingDetails.topProducts"
+            (click)="viewTopProductsDetails()"
+          >
+            <div *ngIf="loadingDetails.topProducts" class="spinner"></div>
+            <span>{{ loadingDetails.topProducts ? 'Loading...' : 'View Details' }}</span>
+          </button>
+        </div>
+      </div>
+      <div class="chart-content">
+        <app-chart
+          [data]="topProductsData"
+          type="bar"
+          height="300px"
+          width="100%"
+          [isLoading]="loading"
+        ></app-chart>
+      </div>
+    </div>
+  </div>
+</div>

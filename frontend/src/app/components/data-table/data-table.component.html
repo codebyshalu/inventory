@@ -1,0 +1,252 @@
+<div class="data-table-container">
+  <!-- Search Bar -->
+  <div class="table-header" *ngIf="searchable">
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <input 
+          type="text"
+          class="search-input"
+          [placeholder]="searchPlaceholder"
+          [(ngModel)]="searchValue"
+          (input)="onSearchChange($event)"
+        >
+        <button class="search-clear" *ngIf="searchValue" (click)="onSearchClear()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div class="table-container">
+    <!-- Loading State -->
+    <div class="loading-overlay" *ngIf="loading">
+      <div class="loading-spinner"></div>
+      <p>Loading data...</p>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+      <table class="data-table">
+        <!-- Table Header -->
+        <thead class="table-header">
+          <tr>
+            <!-- Select All Checkbox -->
+            <th class="select-column" *ngIf="selectable">
+              <input 
+                type="checkbox" 
+                class="checkbox"
+                [checked]="isAllSelected()"
+                [indeterminate]="isIndeterminate()"
+                (change)="onSelectAll($event)"
+              >
+            </th>
+            
+            <!-- Column Headers -->
+            <th 
+              *ngFor="let column of columns; trackBy: trackByColumnKey"
+              class="table-header-cell"
+              [class.sortable]="column.sortable"
+              [class.sorted]="sortColumn === column.key"
+              [style.width]="column.width"
+              [style.text-align]="column.align || 'left'"
+              (click)="column.sortable ? onSort(column.key) : null"
+            >
+              <div class="header-content">
+                <span class="header-label">{{ column.label }}</span>
+                <span class="sort-icon" *ngIf="column.sortable">
+                  {{ getSortIcon(column.key) }}
+                </span>
+              </div>
+            </th>
+            
+            <!-- Actions Column -->
+            <th class="actions-column" *ngIf="actions.length > 0">
+              Actions
+            </th>
+          </tr>
+        </thead>
+
+        <!-- Table Body -->
+        <tbody class="table-body">
+          <!-- Empty State -->
+          <tr *ngIf="!loading && data.length === 0" class="empty-row">
+            <td [attr.colspan]="columns.length + (selectable ? 1 : 0) + (actions.length > 0 ? 1 : 0)" class="empty-cell">
+              <div class="empty-state">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 7V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V7M3 7V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V7M3 7H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p>{{ emptyMessage }}</p>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Data Rows -->
+          <tr 
+            *ngFor="let row of data; trackBy: trackByRowId; let i = index"
+            class="table-row"
+            [class.selected]="isRowSelected(row)"
+            [class.even]="i % 2 === 0"
+          >
+            <!-- Select Row Checkbox -->
+            <td class="select-cell" *ngIf="selectable">
+              <input 
+                type="checkbox" 
+                class="checkbox"
+                [checked]="isRowSelected(row)"
+                (change)="onRowSelect(row, $event)"
+              >
+            </td>
+            
+            <!-- Data Cells -->
+            <td 
+              *ngFor="let column of columns; trackBy: trackByColumnKey"
+              class="table-cell"
+              [style.text-align]="column.align || 'left'"
+            >
+              <div class="cell-content">
+                <!-- Badge Type -->
+                <span 
+                  *ngIf="column.type === 'badge'"
+                  class="badge"
+                  [class]="getBadgeClass(getCellValue(row, column), column)"
+                >
+                  {{ formatCellValue(getCellValue(row, column), column) }}
+                </span>
+                
+                <!-- Regular Type -->
+                <span *ngIf="column.type !== 'badge'">
+                  {{ formatCellValue(getCellValue(row, column), column) }}
+                </span>
+              </div>
+            </td>
+            
+            <!-- Actions Cell -->
+            <td class="actions-cell" *ngIf="actions.length > 0">
+              <div class="actions-group">
+                <button 
+                  *ngFor="let action of actions; trackBy: trackByActionLabel"
+                  class="action-btn"
+                  [class]="getActionClass(action)"
+                  (click)="action.onClick(row)"
+                  [title]="action.label"
+                >
+                  <ng-container [ngSwitch]="action.icon">
+                    <!-- Edit Icon -->
+                    <svg *ngSwitchCase="'edit'" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                      <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                    
+                    <!-- Delete Icon -->
+                    <svg *ngSwitchCase="'delete'" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M10 11v6M14 11v6"/>
+                    </svg>
+                    
+                    <!-- View Icon -->
+                    <svg *ngSwitchCase="'view'" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    
+                    <!-- Copy Icon -->
+                    <svg *ngSwitchCase="'copy'" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    
+                    <!-- Download Icon -->
+                    <svg *ngSwitchCase="'download'" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="7,10 12,15 17,10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    
+                    <!-- Settings Icon -->
+                    <svg *ngSwitchCase="'settings'" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="3"/>
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    
+                    <!-- Toggle Icon -->
+                    <svg *ngSwitchCase="'toggle'" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="1" y="5" width="22" height="14" rx="7" ry="7"/>
+                      <circle cx="8" y="12" r="3"/>
+                    </svg>
+                    
+                    <!-- Default Icon (Plus) -->
+                    <svg *ngSwitchDefault width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 5V19M5 12H19"/>
+                    </svg>
+                  </ng-container>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-container" *ngIf="pagination">
+    <div class="pagination-info">
+      <span>
+        Showing {{ (pagination.page - 1) * pagination.pageSize + 1 }} to 
+        {{ getMinValue(pagination.page * pagination.pageSize, pagination.total) }} of 
+        {{ pagination.total }} entries
+      </span>
+    </div>
+    
+    <div class="pagination-controls">
+      <div class="page-size-selector">
+        <label>Show:</label>
+        <select 
+          class="page-size-select"
+          [value]="pagination.pageSize"
+          (change)="onPageSizeChange($event)"
+        >
+          <option value="10">10</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+        <span>entries</span>
+      </div>
+      
+      <div class="page-navigation">
+        <button 
+          class="page-btn"
+          [disabled]="pagination.page === 1"
+          (click)="onPageChange(pagination.page - 1)"
+        >
+          Previous
+        </button>
+        
+        <div class="page-numbers">
+          <button 
+            *ngFor="let page of getPageNumbers()"
+            class="page-number"
+            [class.active]="page === pagination.page"
+            (click)="onPageChange(page)"
+          >
+            {{ page }}
+          </button>
+        </div>
+        
+        <button 
+          class="page-btn"
+          [disabled]="pagination.page === pagination.totalPages"
+          (click)="onPageChange(pagination.page + 1)"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

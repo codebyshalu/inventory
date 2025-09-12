@@ -1,0 +1,159 @@
+.settings-management {
+  @apply space-y-6;
+}
+
+.page-header {
+  @apply flex items-center justify-between;
+  
+  .header-content {
+    .page-title {
+      @apply text-2xl font-bold text-gray-900 dark:text-white mb-2;
+    }
+    
+    .page-description {
+      @apply text-gray-600 dark:text-gray-400;
+    }
+  }
+}
+
+.settings-container {
+  @apply bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 overflow-hidden;
+}
+
+.settings-tabs {
+  @apply flex border-b border-gray-200 dark:border-gray-700;
+  
+  .tab-button {
+    @apply flex items-center gap-2 px-6 py-4 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-120 focus:outline-none focus:ring-2 focus:ring-primary-500;
+    
+    &.active {
+      @apply text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20 border-b-2 border-primary-600 dark:border-primary-400;
+    }
+    
+    svg {
+      @apply w-4 h-4;
+    }
+  }
+}
+
+.settings-content {
+  @apply p-6;
+}
+
+.settings-panel {
+  .panel-header {
+    @apply mb-6;
+    
+    .panel-title {
+      @apply text-lg font-semibold text-gray-900 dark:text-white mb-2;
+    }
+    
+    .panel-description {
+      @apply text-sm text-gray-600 dark:text-gray-400;
+    }
+  }
+}
+
+.settings-form {
+  @apply space-y-6;
+}
+
+.form-group {
+  @apply space-y-2;
+  
+  label {
+    @apply block text-sm font-medium text-gray-700 dark:text-gray-300;
+  }
+  
+  .input {
+    @apply block w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-120;
+  }
+}
+
+.toggle-label {
+  @apply flex items-center gap-3 cursor-pointer;
+  
+  .toggle-input {
+    @apply sr-only;
+    
+    &:checked + .toggle-slider {
+      @apply bg-primary-600;
+      
+      &::before {
+        @apply translate-x-6;
+      }
+    }
+  }
+  
+  .toggle-slider {
+    @apply relative inline-flex h-6 w-11 items-center rounded-full bg-gray-200 dark:bg-gray-700 transition-colors duration-200;
+    
+    &::before {
+      @apply inline-block h-4 w-4 transform rounded-full bg-white transition-transform duration-200 translate-x-1;
+      content: '';
+    }
+  }
+  
+  .toggle-text {
+    @apply text-sm font-medium text-gray-700 dark:text-gray-300;
+  }
+}
+
+.notification-group {
+  @apply space-y-4 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg;
+  
+  .group-title {
+    @apply text-sm font-semibold text-gray-900 dark:text-white mb-2;
+  }
+}
+
+.form-actions {
+  @apply flex items-center gap-3 pt-4 border-t border-gray-200 dark:border-gray-700;
+}
+
+.save-actions {
+  @apply flex items-center justify-end gap-3 p-6 bg-gray-50 dark:bg-gray-800 rounded-xl;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .settings-tabs {
+    @apply flex-col;
+    
+    .tab-button {
+      @apply justify-center;
+    }
+  }
+  
+  .save-actions {
+    @apply flex-col;
+    
+    .btn {
+      @apply w-full justify-center;
+    }
+  }
+}
+
+/* Restricted Access Message */
+.restricted-access {
+  @apply flex flex-col items-center justify-center py-12 text-center;
+  
+  .restricted-icon {
+    @apply mb-4 text-gray-400 dark:text-gray-500;
+  }
+  
+  h4 {
+    @apply text-lg font-semibold text-gray-900 dark:text-white mb-2;
+  }
+  
+  p {
+    @apply text-gray-600 dark:text-gray-400 max-w-md;
+  }
+}
+
+/* Focus styles for accessibility */
+.tab-button:focus-visible,
+.input:focus-visible,
+.toggle-label:focus-visible {
+  @apply ring-2 ring-primary-500 ring-offset-2 ring-offset-white dark:ring-offset-gray-800;
+}

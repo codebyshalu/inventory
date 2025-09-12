@@ -1,0 +1,231 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+.profile-container {
+  @apply min-h-screen bg-gray-50 dark:bg-gray-900;
+  padding: 2rem;
+}
+
+.profile-header {
+  @apply mb-8;
+  
+  .header-content {
+    @apply flex items-center justify-between;
+  }
+  
+  .header-left {
+    @apply flex-1;
+  }
+  
+  .page-title {
+    @apply text-3xl font-bold text-gray-900 dark:text-white mb-2;
+  }
+  
+  .page-subtitle {
+    @apply text-gray-600 dark:text-gray-400;
+  }
+  
+  .header-actions {
+    @apply flex items-center gap-3;
+  }
+}
+
+.profile-content {
+  @apply max-w-7xl mx-auto;
+}
+
+.profile-grid {
+  @apply grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6;
+}
+
+.profile-card {
+  @apply bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 overflow-hidden;
+  
+  .card-header {
+    @apply px-6 py-4 border-b border-gray-200 dark:border-gray-700;
+    
+    .card-title {
+      @apply text-lg font-semibold text-gray-900 dark:text-white m-0;
+    }
+  }
+  
+  .card-content {
+    @apply p-6;
+  }
+}
+
+.profile-avatar-section {
+  @apply flex items-center gap-4 mb-6;
+  
+  .profile-avatar {
+    @apply w-16 h-16 bg-primary-600 text-white rounded-full flex items-center justify-center flex-shrink-0;
+    
+    .avatar-text {
+      @apply text-xl font-semibold;
+    }
+  }
+  
+  .avatar-info {
+    @apply flex-1 min-w-0;
+    
+    .user-name {
+      @apply text-xl font-semibold text-gray-900 dark:text-white mb-1;
+    }
+    
+    .user-role {
+      @apply text-sm text-primary-600 dark:text-primary-400 font-medium mb-1;
+    }
+    
+    .user-email {
+      @apply text-sm text-gray-600 dark:text-gray-400;
+    }
+  }
+}
+
+.profile-details {
+  @apply space-y-4;
+  
+  .detail-row {
+    @apply flex items-center justify-between py-2;
+    
+    .detail-label {
+      @apply text-sm font-medium text-gray-600 dark:text-gray-400;
+    }
+    
+    .detail-value {
+      @apply text-sm text-gray-900 dark:text-white font-medium;
+      
+      &.role-badge {
+        @apply px-2 py-1 bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200 rounded-full text-xs;
+      }
+    }
+  }
+}
+
+.settings-list {
+  @apply space-y-4;
+  
+  .setting-item {
+    @apply flex items-center justify-between py-3 border-b border-gray-100 dark:border-gray-700 last:border-b-0;
+    
+    .setting-info {
+      @apply flex-1 min-w-0;
+      
+      .setting-title {
+        @apply text-sm font-medium text-gray-900 dark:text-white mb-1;
+      }
+      
+      .setting-description {
+        @apply text-xs text-gray-600 dark:text-gray-400;
+      }
+    }
+  }
+}
+
+.activity-list {
+  @apply space-y-3;
+  
+  .activity-item {
+    @apply flex items-start gap-3 py-2;
+    
+    .activity-icon {
+      @apply w-8 h-8 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5;
+      
+      svg {
+        @apply text-gray-600 dark:text-gray-400;
+      }
+    }
+    
+    .activity-content {
+      @apply flex-1 min-w-0;
+      
+      .activity-text {
+        @apply text-sm text-gray-900 dark:text-white mb-1;
+      }
+      
+      .activity-time {
+        @apply text-xs text-gray-500 dark:text-gray-400;
+      }
+    }
+  }
+  
+  .activity-empty {
+    @apply text-center py-8;
+    
+    p {
+      @apply text-sm text-gray-500 dark:text-gray-400;
+    }
+  }
+}
+
+.preference-item {
+  @apply flex items-center justify-between py-3 border-b border-gray-100 dark:border-gray-700 last:border-b-0;
+  
+  .preference-info {
+    @apply flex-1 min-w-0;
+    
+    .preference-title {
+      @apply text-sm font-medium text-gray-900 dark:text-white mb-1;
+    }
+    
+    .preference-description {
+      @apply text-xs text-gray-600 dark:text-gray-400;
+    }
+  }
+  
+  .preference-control {
+    @apply flex-shrink-0;
+  }
+}
+
+.select-field {
+  @apply px-3 py-2 text-sm bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .profile-grid {
+    @apply grid-cols-1 lg:grid-cols-2;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    @apply p-4;
+  }
+  
+  .profile-header {
+    .header-content {
+      @apply flex-col items-start gap-4;
+    }
+    
+    .header-actions {
+      @apply w-full;
+    }
+  }
+  
+  .profile-avatar-section {
+    @apply flex-col items-start text-center;
+  }
+  
+  .setting-item,
+  .preference-item {
+    @apply flex-col items-start gap-2;
+  }
+}
+
+/* Hover Effects */
+.profile-card {
+  @apply transition-all duration-200 hover:shadow-medium;
+}
+
+.btn-secondary:hover {
+  @apply transform translate-y-0.5;
+}
+
+/* Focus States */
+.btn-secondary:focus,
+.select-field:focus {
+  @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white dark:ring-offset-gray-800;
+}

@@ -1,0 +1,85 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+.chart-container {
+  @apply relative w-full h-full;
+  position: relative;
+  overflow: visible; /* Allow labels to be visible */
+  padding-bottom: 30px; /* Extra space for X-axis labels */
+  
+  /* Pie chart specific adjustments */
+  &.pie-chart {
+    padding: 20px; /* More padding for pie chart labels and legend */
+    min-height: 350px; /* Ensure adequate height for pie chart */
+  }
+}
+
+.chart-canvas {
+  @apply w-full h-full;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.chart-loading {
+  @apply absolute inset-0 flex flex-col items-center justify-center bg-white dark:bg-gray-800;
+  
+  .loading-spinner {
+    @apply w-8 h-8 border-4 border-gray-200 dark:border-gray-700 border-t-primary-600 rounded-full animate-spin mb-2;
+  }
+  
+  p {
+    @apply text-sm text-gray-500 dark:text-gray-400;
+  }
+}
+
+.chart-empty {
+  @apply absolute inset-0 flex flex-col items-center justify-center bg-white dark:bg-gray-800;
+  
+  svg {
+    @apply text-gray-400 dark:text-gray-500 mb-2;
+  }
+  
+  p {
+    @apply text-sm text-gray-500 dark:text-gray-400;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .chart-container {
+    @apply min-h-64;
+    padding-bottom: 40px; /* More space for labels on mobile */
+    
+    &.pie-chart {
+      min-height: 300px; /* Smaller height for mobile pie charts */
+      padding: 15px; /* Less padding on mobile */
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-container {
+    padding-bottom: 50px; /* Even more space for rotated labels on small screens */
+    
+    &.pie-chart {
+      min-height: 280px; /* Even smaller for very small screens */
+      padding: 10px; /* Minimal padding on very small screens */
+    }
+  }
+}
+
+/* Dark mode adjustments */
+.dark .chart-canvas {
+  filter: brightness(0.9);
+}
+
+/* Animation for chart updates */
+.chart-canvas {
+  transition: opacity 0.3s ease-in-out;
+}
+
+.chart-loading .chart-canvas {
+  opacity: 0.5;
+}

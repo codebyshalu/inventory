@@ -7,8 +7,4 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'Inventory Management System';
-
-  getCurrentTime(): string {
-    return new Date().toLocaleString();
-  }
 }

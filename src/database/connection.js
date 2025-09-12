@@ -3,23 +3,17 @@ const logger = require('../utils/logger');
 
 // Create Sequelize instance
 const sequelize = new Sequelize({
-  dialect: 'postgres',
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 5432,
-  database: process.env.DB_NAME || 'inventory_db',
-  username: process.env.DB_USER || 'admin',
-  password: process.env.DB_PASSWORD || 'password',
+  dialect: 'sqlite',
+  storage: './inventory.db',
   logging: process.env.NODE_ENV === 'development' ? console.log : false,
-  pool: {
-    max: 20,
-    min: 0,
-    acquire: 30000,
-    idle: 10000
-  },
   define: {
     timestamps: true,
     underscored: true,
     freezeTableName: true
+  },
+  dialectOptions: {
+    // Disable foreign key constraints for easier table management
+    foreignKeys: false
   }
 });
 

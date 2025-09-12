@@ -1,0 +1,169 @@
+<div class="profile-container" [class.dark]="themeService.isDarkMode()">
+  <!-- Header -->
+  <div class="profile-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1 class="page-title">Profile</h1>
+        <p class="page-subtitle">Manage your account information and preferences</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" (click)="onEditProfile()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          Edit Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Content -->
+  <div class="profile-content">
+    <div class="profile-grid">
+      <!-- Profile Card -->
+      <div class="profile-card">
+        <div class="card-header">
+          <h2 class="card-title">Personal Information</h2>
+        </div>
+        <div class="card-content">
+          <div class="profile-avatar-section">
+            <div class="profile-avatar">
+              <span class="avatar-text">{{ getInitials() }}</span>
+            </div>
+            <div class="avatar-info">
+              <h3 class="user-name">{{ currentUser?.first_name }} {{ currentUser?.last_name }}</h3>
+              <p class="user-role">{{ currentUser?.role | titlecase }}</p>
+              <p class="user-email">{{ currentUser?.email }}</p>
+            </div>
+          </div>
+          
+          <div class="profile-details">
+            <div class="detail-row">
+              <label class="detail-label">First Name</label>
+              <span class="detail-value">{{ currentUser?.first_name || 'Not provided' }}</span>
+            </div>
+            <div class="detail-row">
+              <label class="detail-label">Last Name</label>
+              <span class="detail-value">{{ currentUser?.last_name || 'Not provided' }}</span>
+            </div>
+            <div class="detail-row">
+              <label class="detail-label">Email Address</label>
+              <span class="detail-value">{{ currentUser?.email || 'Not provided' }}</span>
+            </div>
+            <div class="detail-row">
+              <label class="detail-label">Role</label>
+              <span class="detail-value role-badge">{{ currentUser?.role | titlecase }}</span>
+            </div>
+            <div class="detail-row">
+              <label class="detail-label">Member Since</label>
+              <span class="detail-value">{{ getMemberSince() }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Settings Card -->
+      <div class="profile-card">
+        <div class="card-header">
+          <h2 class="card-title">Account Settings</h2>
+        </div>
+        <div class="card-content">
+          <div class="settings-list">
+            <div class="setting-item">
+              <div class="setting-info">
+                <h4 class="setting-title">Change Password</h4>
+                <p class="setting-description">Update your account password</p>
+              </div>
+              <button class="btn-secondary" (click)="onChangePassword()">
+                Change
+              </button>
+            </div>
+            
+            <div class="setting-item">
+              <div class="setting-info">
+                <h4 class="setting-title">Two-Factor Authentication</h4>
+                <p class="setting-description">Add an extra layer of security to your account</p>
+              </div>
+              <button class="btn-secondary" (click)="onToggle2FA()">
+                {{ twoFactorEnabled ? 'Disable' : 'Enable' }}
+              </button>
+            </div>
+            
+            <div class="setting-item">
+              <div class="setting-info">
+                <h4 class="setting-title">Email Notifications</h4>
+                <p class="setting-description">Manage your email notification preferences</p>
+              </div>
+              <button class="btn-secondary" (click)="onEmailSettings()">
+                Configure
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Card -->
+      <div class="profile-card">
+        <div class="card-header">
+          <h2 class="card-title">Recent Activity</h2>
+        </div>
+        <div class="card-content">
+          <div class="activity-list">
+            <div class="activity-item" *ngFor="let activity of recentActivity">
+              <div class="activity-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 6v6l4 2"/>
+                </svg>
+              </div>
+              <div class="activity-content">
+                <p class="activity-text">{{ activity.description }}</p>
+                <span class="activity-time">{{ activity.timestamp }}</span>
+              </div>
+            </div>
+            
+            <div class="activity-empty" *ngIf="recentActivity.length === 0">
+              <p>No recent activity</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preferences Card -->
+      <div class="profile-card">
+        <div class="card-header">
+          <h2 class="card-title">Preferences</h2>
+        </div>
+        <div class="card-content">
+          <div class="preference-item">
+            <div class="preference-info">
+              <h4 class="preference-title">Theme</h4>
+              <p class="preference-description">Choose your preferred theme</p>
+            </div>
+            <div class="preference-control">
+              <button class="btn-secondary" (click)="onToggleTheme()">
+                {{ themeService.isDarkMode() ? 'Dark' : 'Light' }} Mode
+              </button>
+            </div>
+          </div>
+          
+          <div class="preference-item">
+            <div class="preference-info">
+              <h4 class="preference-title">Language</h4>
+              <p class="preference-description">Select your preferred language</p>
+            </div>
+            <div class="preference-control">
+              <select class="select-field" [(ngModel)]="selectedLanguage">
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

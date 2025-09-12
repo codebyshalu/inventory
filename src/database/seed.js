@@ -6,6 +6,17 @@ async function seedDatabase() {
   try {
     logger.info('Starting database seeding...');
     
+    // Sync database to create tables if they don't exist
+    await sequelize.sync({ force: false });
+    logger.info('Database tables synced');
+    
+    // Check if users already exist
+    const existingUsers = await User.count();
+    if (existingUsers > 0) {
+      logger.info('Users already exist, skipping user creation');
+      return;
+    }
+    
     // Create admin user
     const adminUser = await User.create({
       email: 'admin@inventory.com',

@@ -1,0 +1,49 @@
+.dashboard-layout {
+  @apply flex flex-grow min-h-screen;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  grid-template-areas: "sidebar main";
+  transition: grid-template-columns 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.sidebar-collapsed {
+    grid-template-columns: 64px 1fr; // collapsed ~64px
+  }
+}
+
+.main-content {
+  @apply flex-1 flex flex-col;
+  grid-area: main;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.content-area {
+  @apply flex-1 p-6 md:p-8 lg:p-10 overflow-auto;
+  padding-top: calc(4rem + 1.5rem); // 64px (topbar height) + 24px (top padding)
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "main";
+    
+    &.sidebar-collapsed {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  .content-area {
+    padding-top: calc(4rem + 1rem); // 64px (topbar height) + 16px (reduced padding for mobile)
+    @apply p-4;
+  }
+}
+
+@media (max-width: 640px) {
+  .content-area {
+    padding-top: calc(4rem + 0.75rem); // 64px (topbar height) + 12px (minimal padding for small mobile)
+    @apply p-3;
+  }
+}

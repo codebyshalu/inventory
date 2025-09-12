@@ -1,0 +1,138 @@
+<div class="admin-dashboard">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Dashboard Overview</h1>
+      <p class="page-description">Welcome back! Here's what's happening with your inventory today.</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Add Item
+      </button>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <app-kpi-card
+      *ngFor="let kpi of kpiData; trackBy: trackByKpiId"
+      [data]="kpi"
+      [loading]="loading"
+      [clickable]="true"
+    ></app-kpi-card>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="charts-section">
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">Sales Trend</h3>
+        <div class="chart-actions">
+          <select class="chart-filter">
+            <option value="7d">Last 7 days</option>
+            <option value="30d">Last 30 days</option>
+            <option value="90d">Last 90 days</option>
+          </select>
+        </div>
+      </div>
+      <div class="chart-content">
+        <div class="chart-placeholder">
+          <svg width="100%" height="200" viewBox="0 0 400 200" class="chart-svg">
+            <defs>
+              <linearGradient id="salesGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.3" />
+                <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0" />
+              </linearGradient>
+            </defs>
+            <polyline
+              points="20,180 60,150 100,120 140,100 180,80 220,60 260,70 300,50 340,40 380,30"
+              fill="none"
+              stroke="#3b82f6"
+              stroke-width="3"
+              class="chart-line"
+            />
+            <polygon
+              points="20,180 60,150 100,120 140,100 180,80 220,60 260,70 300,50 340,40 380,30 380,200 20,200"
+              fill="url(#salesGradient)"
+              class="chart-area"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-header">
+        <h3 class="chart-title">Inventory Distribution</h3>
+        <div class="chart-actions">
+          <button class="btn btn-ghost btn-sm">View Details</button>
+        </div>
+      </div>
+      <div class="chart-content">
+        <div class="pie-chart">
+          <div class="pie-segment" style="--percentage: 35; --color: #3b82f6;">
+            <span class="segment-label">Electronics</span>
+            <span class="segment-value">35%</span>
+          </div>
+          <div class="pie-segment" style="--percentage: 25; --color: #10b981;">
+            <span class="segment-label">Clothing</span>
+            <span class="segment-value">25%</span>
+          </div>
+          <div class="pie-segment" style="--percentage: 20; --color: #f59e0b;">
+            <span class="segment-label">Books</span>
+            <span class="segment-value">20%</span>
+          </div>
+          <div class="pie-segment" style="--percentage: 20; --color: #ef4444;">
+            <span class="segment-label">Other</span>
+            <span class="segment-value">20%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="activity-section">
+    <div class="activity-card">
+      <div class="activity-header">
+        <h3 class="activity-title">Recent Activity</h3>
+        <button class="btn btn-ghost btn-sm">View All</button>
+      </div>
+      <div class="activity-list">
+        <div class="activity-item" *ngFor="let activity of recentActivity; trackBy: trackByActivityId">
+          <div class="activity-icon" [class]="getActivityIconClass(activity.type)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 7V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V7M3 7V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V7M3 7H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="activity-content">
+            <div class="activity-description">{{ activity.description }}</div>
+            <div class="activity-meta">
+              <span class="activity-user">{{ activity.user }}</span>
+              <span class="activity-time">{{ activity.time }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-actions-card">
+      <div class="quick-actions-header">
+        <h3 class="quick-actions-title">Quick Actions</h3>
+      </div>
+      <div class="quick-actions-grid">
+        <button class="quick-action-btn" *ngFor="let action of quickActions; trackBy: trackByActionId">
+          <div class="action-icon" [class]="action.color">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="action-label">{{ action.label }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

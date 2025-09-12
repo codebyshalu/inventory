@@ -1,0 +1,195 @@
+<div class="user-management">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">User Management</h1>
+      <p class="page-description">Manage system users, roles, and permissions</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" (click)="openAddModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Add User
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <app-kpi-card
+      [data]="{
+        title: 'Total Users',
+        value: users.length,
+        change: { value: 8.2, type: 'increase' },
+        color: 'primary'
+      }"
+    ></app-kpi-card>
+    <app-kpi-card
+      [data]="{
+        title: 'Active Admins',
+        value: activeAdminsCount,
+        change: { value: 0, type: 'neutral' },
+        color: 'success'
+      }"
+    ></app-kpi-card>
+    <app-kpi-card
+      [data]="{
+        title: 'Active Users',
+        value: activeUsersCount,
+        change: { value: 12.5, type: 'increase' },
+        color: 'secondary'
+      }"
+    ></app-kpi-card>
+    <app-kpi-card
+      [data]="{
+        title: 'Inactive Users',
+        value: inactiveUsersCount,
+        change: { value: -5.3, type: 'decrease' },
+        color: 'warning'
+      }"
+    ></app-kpi-card>
+  </div>
+
+  <!-- Users Table -->
+  <div class="table-section">
+    <app-data-table
+      [columns]="tableColumns"
+      [data]="filteredUsers"
+      [loading]="loading"
+      [pagination]="pagination"
+      [searchable]="true"
+      [searchPlaceholder]="'Search users...'"
+      [actions]="tableActions"
+      [selectable]="true"
+      [emptyMessage]="'No users found'"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+      (sortChange)="onSortChange($event)"
+      (searchChange)="onSearchChange($event)"
+      (rowSelect)="onRowSelect($event)"
+    ></app-data-table>
+  </div>
+
+  <!-- Add/Edit User Modal -->
+  <app-modal
+    [isOpen]="showModal"
+    [title]="editingUser ? 'Edit User' : 'Add User'"
+    [size]="'lg'"
+    [buttons]="modalButtons"
+    [loading]="modalLoading"
+    (close)="closeModal()"
+  >
+    <form class="user-form" (ngSubmit)="saveUser()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="username">Username *</label>
+          <input
+            type="text"
+            id="username"
+            [(ngModel)]="userForm.username"
+            name="username"
+            class="input"
+            placeholder="Enter username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input
+            type="email"
+            id="email"
+            [(ngModel)]="userForm.email"
+            name="email"
+            class="input"
+            placeholder="Enter email address"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="firstName">First Name *</label>
+          <input
+            type="text"
+            id="firstName"
+            [(ngModel)]="userForm.firstName"
+            name="firstName"
+            class="input"
+            placeholder="Enter first name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last Name *</label>
+          <input
+            type="text"
+            id="lastName"
+            [(ngModel)]="userForm.lastName"
+            name="lastName"
+            class="input"
+            placeholder="Enter last name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="role">Role *</label>
+          <select
+            id="role"
+            [(ngModel)]="userForm.role"
+            name="role"
+            class="input"
+            required
+          >
+            <option value="">Select role</option>
+            <option value="admin">Admin</option>
+            <option value="manager">Manager</option>
+            <option value="user">User</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status *</label>
+          <select
+            id="status"
+            [(ngModel)]="userForm.status"
+            name="status"
+            class="input"
+            required
+          >
+            <option value="">Select status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" *ngIf="!editingUser">
+        <label for="password">Password *</label>
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="userForm.password"
+          name="password"
+          class="input"
+          placeholder="Enter password"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input
+          type="tel"
+          id="phone"
+          [(ngModel)]="userForm.phone"
+          name="phone"
+          class="input"
+          placeholder="Enter phone number (optional)"
+        >
+      </div>
+    </form>
+  </app-modal>
+</div>

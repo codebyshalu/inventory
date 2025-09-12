@@ -1,0 +1,29 @@
+.details-page {
+  .page-header {
+    @apply flex items-center justify-between mb-6;
+    .page-title { @apply text-2xl font-semibold; }
+    .page-description { @apply text-sm text-gray-500; }
+    .btn.btn-secondary {
+      @apply flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border;
+    }
+    .spinner { @apply w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin; }
+  }
+
+  .chart-card {
+    @apply bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 p-6 mb-6;
+  }
+
+  .chart-content { @apply min-h-80; }
+
+  .table-card {
+    @apply bg-white dark:bg-gray-800 rounded-xl shadow-soft border border-gray-200 dark:border-gray-700 p-6;
+  }
+
+  .data-table {
+    @apply w-full;
+    thead th { @apply text-left text-sm font-semibold text-gray-600 dark:text-gray-300 pb-2; }
+    tbody td { @apply py-2 text-sm; }
+  }
+}
+
+

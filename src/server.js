@@ -11,6 +11,7 @@ const categoryRoutes = require('./routes/categories');
 const itemRoutes = require('./routes/items');
 const transactionRoutes = require('./routes/transactions');
 const auditRoutes = require('./routes/audit');
+const reportRoutes = require('./routes/reports');
 const swaggerSpec = require('./config/swagger');
 
 const app = express();
@@ -21,8 +22,11 @@ app.use(helmet());
 
 // CORS configuration
 app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:3000',
-  credentials: true
+  origin: process.env.CORS_ORIGIN || 'http://localhost:4200',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+  optionsSuccessStatus: 200
 }));
 
 // Rate limiting
@@ -94,6 +98,7 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/items', itemRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/audit-logs', auditRoutes);
+app.use('/api/reports', reportRoutes);
 
 // Swagger documentation
 app.use('/api/docs', swaggerSpec.serve, swaggerSpec.setup);
@@ -126,7 +131,7 @@ async function startServer() {
     
     // Sync database (in development)
     if (process.env.NODE_ENV === 'development') {
-      await sequelize.sync({ alter: true });
+      await sequelize.sync({ alter: false });
       logger.info('Database synchronized.');
     }
     

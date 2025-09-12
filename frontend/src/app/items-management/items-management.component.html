@@ -1,0 +1,229 @@
+<div class="items-management">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">{{ isAdmin ? 'Products Management' : 'Products' }}</h1>
+      <p class="page-description">{{ isAdmin ? 'Manage your inventory products, categories, and suppliers' : 'View and browse available products' }}</p>
+    </div>
+    <div class="header-actions">
+      <!-- Admin-only actions -->
+      <button class="btn btn-primary" *ngIf="isAdmin" (click)="openAddModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Add Product
+      </button>
+      
+      <!-- Regular user actions -->
+      <button class="btn btn-secondary" *ngIf="!isAdmin" (click)="exportAllProducts()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7,10 12,15 17,10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export All
+      </button>
+      
+      <!-- Admin export action -->
+      <button class="btn btn-secondary" *ngIf="isAdmin" (click)="exportAllProducts()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7,10 12,15 17,10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export All
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <app-kpi-card
+      [data]="{
+        title: 'Total Products',
+        value: products.length,
+        change: { value: 12.5, type: 'increase' },
+        color: 'primary'
+      }"
+    ></app-kpi-card>
+    <app-kpi-card
+      [data]="{
+        title: 'Low Stock Items',
+        value: lowStockCount,
+        change: { value: -5.2, type: 'decrease' },
+        color: 'warning'
+      }"
+    ></app-kpi-card>
+    <app-kpi-card
+      [data]="{
+        title: 'Total Value',
+        value: totalValue,
+        change: { value: 8.3, type: 'increase' },
+        color: 'success'
+      }"
+    ></app-kpi-card>
+    <app-kpi-card
+      [data]="{
+        title: 'Categories',
+        value: categories.length,
+        change: { value: 2.1, type: 'increase' },
+        color: 'secondary'
+      }"
+    ></app-kpi-card>
+  </div>
+
+  <!-- Products Table -->
+  <div class="table-section">
+    <app-data-table
+      [columns]="tableColumns"
+      [data]="filteredProducts"
+      [loading]="loading"
+      [pagination]="pagination"
+      [searchable]="true"
+      [searchPlaceholder]="'Search products...'"
+      [actions]="tableActions"
+      [selectable]="true"
+      [emptyMessage]="'No products found'"
+      (pageChange)="onPageChange($event)"
+      (pageSizeChange)="onPageSizeChange($event)"
+      (sortChange)="onSortChange($event)"
+      (searchChange)="onSearchChange($event)"
+      (rowSelect)="onRowSelect($event)"
+    ></app-data-table>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <app-modal
+    [isOpen]="showModal"
+    [title]="editingProduct ? (isAdmin ? 'Edit Product' : 'Product Details') : 'Add Product'"
+    [size]="'lg'"
+    [buttons]="isAdmin ? modalButtons : closeOnlyButtons"
+    [loading]="modalLoading"
+    (close)="closeModal()"
+  >
+    <!-- Notice for regular users -->
+    <div class="user-notice" *ngIf="editingProduct && !isAdmin">
+      <div class="notice-content">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>You can view product details but cannot edit them. Contact an administrator for modifications.</span>
+      </div>
+    </div>
+    <form class="product-form" (ngSubmit)="saveProduct()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="productName">Product Name *</label>
+          <input
+            type="text"
+            id="productName"
+            [(ngModel)]="productForm.name"
+            name="name"
+            class="input"
+            placeholder="Enter product name"
+            [readonly]="!isAdmin && !!editingProduct"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="productCategory">Category *</label>
+          <select
+            id="productCategory"
+            [(ngModel)]="productForm.category"
+            name="category"
+            class="input"
+            [disabled]="!isAdmin && !!editingProduct"
+            required
+          >
+            <option value="">Select category</option>
+            <option *ngFor="let category of categories" [value]="category.name">
+              {{ category.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="productQuantity">Quantity *</label>
+          <input
+            type="number"
+            id="productQuantity"
+            [(ngModel)]="productForm.quantity"
+            name="quantity"
+            class="input"
+            placeholder="Enter quantity"
+            min="0"
+            [readonly]="!isAdmin && !!editingProduct"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="productSupplier">Supplier *</label>
+          <input
+            type="text"
+            id="productSupplier"
+            [(ngModel)]="productForm.supplier"
+            name="supplier"
+            class="input"
+            placeholder="Enter supplier name"
+            [readonly]="!isAdmin && !!editingProduct"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="productPrice">Price *</label>
+          <input
+            type="number"
+            id="productPrice"
+            [(ngModel)]="productForm.price"
+            name="price"
+            class="input"
+            placeholder="Enter price"
+            min="0"
+            step="0.01"
+            [readonly]="!isAdmin && !!editingProduct"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="productSku">SKU</label>
+          <input
+            type="text"
+            id="productSku"
+            [(ngModel)]="productForm.sku"
+            name="sku"
+            class="input"
+            placeholder="Enter SKU (optional)"
+            [readonly]="!isAdmin && !!editingProduct"
+          >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="productDescription">Description</label>
+        <textarea
+          id="productDescription"
+          [(ngModel)]="productForm.description"
+          name="description"
+          class="input"
+          placeholder="Enter product description (optional)"
+          rows="3"
+          [readonly]="!isAdmin && editingProduct"
+        ></textarea>
+      </div>
+
+      <!-- Status field for view mode -->
+      <div class="form-group" *ngIf="editingProduct">
+        <label for="productStatus">Current Status</label>
+        <div class="status-display">
+          <span class="status-badge" [class]="getStatusClass(editingProduct.status)">
+            {{ editingProduct.status }}
+          </span>
+        </div>
+      </div>
+    </form>
+  </app-modal>
+</div>
